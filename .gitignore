@@ -1,0 +1,13 @@
+__pycache__/
+/.idea/*
+/now_playing.json
+/cover.jpg
+/screen.png
+/oauth_token.json
+/.oauth_pending.json
+/.coverage
+/coverage.xml
+/junit.xml
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
