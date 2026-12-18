@@ -237,6 +237,19 @@ def test_tile_of_a_track(
         plugin.draw_tile(make_tile(TileSize.WIDE))
 
 
+@pytest.mark.parametrize("shown", ["1", "0"])
+def test_tile_of_nothing(
+    make_plugin: MakePlugin, make_tile: MakeTile, shown: str
+) -> None:
+    plugin = spotify(make_plugin, mode="tile", show_nothing=shown)
+    tile = make_tile(TileSize.WIDE)
+    before = tile.image.copy()
+
+    plugin.draw_tile(tile)
+
+    assert (tile.image.tobytes() != before.tobytes()) is (shown == "1")
+
+
 def test_now() -> None:
     assert _plugin._now().tzinfo is not None
     assert isinstance(SONG, Playing)

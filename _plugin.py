@@ -11,7 +11,8 @@ Within the working hours of the frame, while it plays on one of ``devices``:
   panel). A message of a user isn't covered; after *Resume* the cover comes
   back with the next track.
 - ``mode=tile``: the cover and the title in the tile placed on the *Tiles*
-  page (checked every minute, put on the photo as the other tiles).
+  page (checked every minute, put on the photo as the other tiles); when
+  nothing plays it says so, or with ``show_nothing=0`` leaves the photo clean.
 """
 
 import re
@@ -84,6 +85,7 @@ class Plugin(PluginBase):
             ConfigProperty(
                 "pause_minutes", PropertyType.INTEGER, min_value=1, max_value=120
             ),
+            ConfigProperty("show_nothing", PropertyType.BOOLEAN),
         ]
 
     # ----------------------------------------------------------------- login
@@ -199,7 +201,8 @@ class Plugin(PluginBase):
         store = self.now_playing
         track = store.current(_now())
         if track is None:
-            draw_tile(tile, None, None)
+            if self.config.getint("show_nothing"):
+                draw_tile(tile, None, None)
             return
         cover = open_cover(store.cover if track.cover else None)
         draw_tile(tile, (track.title, track.artist), cover)
