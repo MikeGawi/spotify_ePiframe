@@ -144,12 +144,14 @@ def nothing_text(language: str) -> str:
 
 
 def _paste(
-    tile: Tile, cover: Image.Image | None, place: tuple[int, int], side: int
+    paint: Painter, cover: Image.Image | None, place: tuple[int, int], side: int
 ) -> int:
-    """The cover at ``place``; return its side (0: not drawn)."""
+    """The cover at ``place`` (dithered like the photo); return its side (0: not
+    drawn)."""
     if cover is None or side < SMALLEST_COVER:
         return 0
-    tile.image.paste(ImageOps.fit(cover, (side, side)), place)
+    left, top = place
+    paint.picture(cover, (left, top, left + side, top + side))
     return side
 
 
@@ -194,9 +196,9 @@ def draw_tile(
     width, height = right - left, bottom - top
     gap = paint.padding
     if width >= WIDE * height:
-        side = _paste(tile, cover, (left, top), height)
+        side = _paste(paint, cover, (left, top), height)
         _texts(paint, (left + (side and side + gap), top, right, bottom), title, artist)
         return
     side = min(width, round(height * COVER_PART))
-    side = _paste(tile, cover, (left + (width - side) // 2, top), side)
+    side = _paste(paint, cover, (left + (width - side) // 2, top), side)
     _texts(paint, (left, top + (side and side + gap), right, bottom), title, artist)

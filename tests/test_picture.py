@@ -92,6 +92,8 @@ def test_tile(
     assert tile.image.size == empty.size
     colors = tile.image.getcolors(maxcolors=1 << 16) or []
     assert any(color == RED for _, color in colors)
+    [(left, top, right, bottom)] = tile.pictures  # dithered by ePiframe
+    assert right - left == bottom - top > 0
 
 
 def test_tile_without_a_cover(make_tile: MakeTile) -> None:
