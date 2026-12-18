@@ -24,7 +24,7 @@ display instead of the photo, or in a tile on the photo. Not affiliated with Spo
   cover. A message sent to the frame isn't covered; *Resume* (Telegram, the WebUI, Home Assistant) ends the cover
   until the next song.
 * `mode=tile`: the cover and the title in a tile of the grid (place it on the *Tiles* page of ePiframe), checked every
-  minute and put on the photo as the other tiles (on e-Paper not more often than `overlay_interval`); "Nothing
+  minute and put on the photo as the other tiles (not more often than `overlay_interval`); "Nothing
   playing" when nothing plays, or no tile then with `show_nothing=0`.
 * Problems (no login, no connection) are shown in the ePiframe diagnostics and Home Assistant, a lost login is sent
   to Telegram at once.
