@@ -1,3 +1,5 @@
+<img src="https://github.com/MikeGawi/spotify_ePiframe/blob/master/assets/spotify.png" width="800">
+
 # Spotify_ePiframe
 
 <img src="https://raw.githubusercontent.com/MikeGawi/spotify_ePiframe/badges/tests.svg" alt="tests"> <img src="https://raw.githubusercontent.com/MikeGawi/spotify_ePiframe/badges/coverage.svg" alt="coverage"> <img src="https://raw.githubusercontent.com/MikeGawi/spotify_ePiframe/badges/ruff.svg" alt="ruff"> <img src="https://raw.githubusercontent.com/MikeGawi/spotify_ePiframe/badges/mypy.svg" alt="mypy"> <img src="https://raw.githubusercontent.com/MikeGawi/spotify_ePiframe/badges/epiframe.svg" alt="ePiframe">
