@@ -1,4 +1,4 @@
-"""Spotify_ePiframe: the cover of the song playing on Spotify (ePiframe 2.4+).
+"""Spotify_ePiframe: the cover of the song playing on Spotify (ePiframe 2.6+).
 
 A thread of the service asks Spotify every ``poll_seconds`` what plays (the
 login of the user with their own Spotify app: the *Login* tab of the plugin).
@@ -65,7 +65,7 @@ class Plugin(PluginBase):
     info = (
         "Spotify Web API with your own Spotify app (its owner needs Premium), LGPL-2.1"
     )
-    requires = "2.4"
+    requires = "2.6"  # the tile of any cells
     _tile_shown: str | None = None  # the id the tile showed at the last check
 
     def settings(self) -> list[ConfigProperty]:
@@ -195,7 +195,13 @@ class Plugin(PluginBase):
         return before is not None and before != shown
 
     def tile_sizes(self) -> list[TileSize]:
-        return [TileSize.SMALL, TileSize.WIDE, TileSize.LARGE, TileSize.STRIP]
+        return [
+            TileSize.SMALL,
+            TileSize.WIDE,
+            TileSize.LARGE,
+            TileSize.STRIP,
+            TileSize.CELLS,
+        ]
 
     def draw_tile(self, tile: Tile) -> None:
         store = self.now_playing

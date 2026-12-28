@@ -9,7 +9,7 @@ display instead of the photo, or in a tile on the photo. Not affiliated with Spo
 
 ## Requirements
 
-* ePiframe 2.4 or newer (any display: HDMI, colour or black and white e-Paper)
+* ePiframe 2.6 or newer (any display: HDMI, colour or black and white e-Paper)
 * A Spotify account with **Premium** that owns the Spotify app of the plugin (Spotify's rule for personal apps, 2026;
   an account of a Premium Duo plan works too)
 * Python packages: none besides ePiframe's
@@ -25,7 +25,8 @@ display instead of the photo, or in a tile on the photo. Not affiliated with Spo
   (20: skipping songs doesn't flash the panel) and not sooner than `cover_interval` seconds (180) after the last
   cover. A message sent to the frame isn't covered; *Resume* (Telegram, the WebUI, Home Assistant) ends the cover
   until the next song.
-* `mode=tile`: the cover and the title in a tile of the grid (place it on the *Tiles* page of ePiframe), checked every
+* `mode=tile`: the cover and the title in a tile of the grid (place it on the *Tiles* page of ePiframe; any size,
+  also *cells*: any rectangle of cells, the cover beside the title in a wide one, above it in a tall one), checked every
   minute and put on the photo as the other tiles (not more often than `overlay_interval`); "Nothing
   playing" when nothing plays, or no tile then with `show_nothing=0`.
 * Problems (no login, no connection) are shown in the ePiframe diagnostics and Home Assistant, a lost login is sent
@@ -54,7 +55,7 @@ user only), not in `config.cfg`.
 
 ## Installation
 
-On ePiframe 2.4 or newer: *Plugins - Install* in the WebUI, then restart the service (*Tools - Restart Service*).
+On ePiframe 2.6 or newer: *Plugins - Install* in the WebUI, then restart the service (*Tools - Restart Service*).
 
 By hand, on working ePiframe:
 
@@ -83,7 +84,7 @@ The plugin folder name must stay a valid Python name (letters, digits, `_`): `sp
 
 ## Development
 
-The tests run in the ePiframe environment (a checkout of ePiframe 2.4 or newer, set up with `uv sync`; the test
+The tests run in the ePiframe environment (a checkout of ePiframe 2.6 or newer, set up with `uv sync`; the test
 fixtures are in `epiframe.plugins.testing`; Spotify is mocked):
 
 ```

@@ -96,6 +96,35 @@ def test_tile(
     assert right - left == bottom - top > 0
 
 
+@pytest.mark.parametrize("cells", [(3, 2), (1, 3), (4, 1)])
+def test_tile_of_any_cells(
+    make_tile: MakeTile, cover: Image.Image, cells: tuple[int, int]
+) -> None:
+    tile = make_tile(TileSize.CELLS, cells=cells)
+
+    draw_tile(tile, ("Song", "Artist"), cover)
+
+    [(left, top, right, bottom)] = tile.pictures
+    assert right - left == bottom - top > 0
+    assert right <= tile.width
+    assert bottom <= tile.height
+
+
+def test_tall_tile_keeps_the_texts_under_the_cover(
+    make_tile: MakeTile, cover: Image.Image
+) -> None:
+    tile, untitled = (make_tile(TileSize.CELLS, cells=(1, 3)) for _ in range(2))
+
+    draw_tile(tile, ("Song", "Artist"), cover)
+    draw_tile(untitled, ("", ""), cover)
+
+    [(_, top, _, bottom)] = tile.pictures
+    assert top > 0  # the cover and the texts in the middle
+    texts = ImageChops.difference(tile.image, untitled.image).getbbox()
+    assert texts is not None
+    assert bottom < texts[1] < texts[3] <= bottom + tile.width * 0.6
+
+
 def test_tile_without_a_cover(make_tile: MakeTile) -> None:
     wide, small = make_tile(TileSize.WIDE), make_tile(TileSize.SMALL)
 
