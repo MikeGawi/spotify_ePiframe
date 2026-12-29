@@ -33,6 +33,7 @@ OUTLINE = 12  # 1 px of the outline per 12 px of the text
 SHRINK = 0.5  # a long text gets so much smaller before it is shortened
 WIDE = 1.6  # a tile this much wider than high: the cover at the left
 COVER_PART = 0.68  # of the height of a tall tile: the cover
+TEXTS_PART = 0.5  # the most height of the texts under the cover, of its width
 SMALLEST_COVER = 24  # px: a smaller one isn't drawn
 NOTHING = {
     "en": "Nothing playing",
@@ -200,5 +201,11 @@ def draw_tile(
         _texts(paint, (left + (side and side + gap), top, right, bottom), title, artist)
         return
     side = min(width, round(height * COVER_PART))
-    side = _paste(paint, cover, (left + (width - side) // 2, top), side)
-    _texts(paint, (left, top + (side and side + gap), right, bottom), title, artist)
+    texts = min(height - side - gap, round(width * TEXTS_PART))
+    # a tall tile (cells, ePiframe 2.6): the cover and the texts in the middle
+    start = top + max(0, (height - side - gap - texts) // 2)
+    side = _paste(paint, cover, (left + (width - side) // 2, start), side)
+    if not side:
+        start, texts = top, height
+    texts_top = start + (side and side + gap)
+    _texts(paint, (left, texts_top, right, texts_top + texts), title, artist)
